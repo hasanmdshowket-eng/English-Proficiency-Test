@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSAT Middle School English Placement Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lora', serif;
+            background-color: #fdfdfd;
+            background-image: radial-gradient(#d4e4f7 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .exam-container, .welcome-screen, .report-screen {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e2e8f0;
+        }
+        .btn-primary {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+        }
+        .option-label {
+            transition: all 0.2s ease-in-out;
+            border: 2px solid #cbd5e1;
+        }
+        .option-label:hover {
+            background-color: #eef5ff;
+            border-color: #3b82f6;
+        }
+        input[type="radio"]:checked + .option-label {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #2563eb;
+        }
+        .timer {
+            text-shadow: 0px 1px 2px rgba(0,0,0,0.05);
+        }
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+        h1, h2, h3, h4 {
+             font-weight: 700;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div id="examApp" class="w-full max-w-5xl mx-auto">
+        
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="welcome-screen text-center rounded-2xl p-8 md:p-12 shadow-2xl">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">TSAT Middle School Placement Test</h1>
+            <p class="text-xl text-gray-600 mb-2">English Proficiency Section (Hybrid Model)</p>
+            <p class="text-lg text-gray-500 mb-8">Saturday, 27 September 2025</p>
+            <div class="bg-blue-50 border-l-4 border-blue-500 text-blue-700 p-4 rounded-r-lg mb-8 text-left">
+                <p class="font-bold">Instructions</p>
+                <p>This exam has a total time limit of <span class="font-bold">45 minutes</span>. The test will submit automatically when time runs out. Please answer all questions to the best of your ability. Good luck!</p>
+            </div>
+            <button id="startBtn" class="btn-primary bg-blue-600 text-white font-bold py-4 px-12 text-xl rounded-full">Start Exam</button>
+        </div>
+
+        <!-- Exam Container -->
+        <div id="examContainer" class="hidden exam-container rounded-2xl p-6 md:p-8 shadow-2xl">
+            <header class="flex flex-col md:flex-row justify-between items-center border-b-2 border-gray-200 pb-4 mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 md:mb-0">English Proficiency Test</h2>
+                <div class="flex items-center bg-white px-4 py-2 rounded-xl shadow-inner">
+                    <svg class="w-8 h-8 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <div id="timer" class="timer text-4xl font-bold text-blue-600">45:00</div>
+                </div>
+            </header>
+
+            <main id="exam-content" class="space-y-8"></main>
+            
+            <footer class="mt-8 pt-6 border-t-2 border-gray-200">
+                <button id="submitBtn" class="w-full btn-primary bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-10 text-xl rounded-full">Submit My Answers</button>
+            </footer>
+        </div>
+
+        <!-- Report Screen -->
+        <div id="reportScreen" class="hidden report-screen rounded-2xl p-8 md:p-12 shadow-2xl">
+             <!-- Report content will be dynamically injected here -->
+        </div>
+    </div>
+
+    <script>
+        const examData = {
+            sections: [
+                {
+                    title: "Section A — Reading & Use of English",
+                    parts: [
+                        {
+                            title: "Part 1: Itinerary & Notice",
+                            instructions: `Read the <strong>notice</strong> and <strong>itinerary</strong> for the "Phitsanulok Heritage Day Trip". Choose the best answer <strong>A, B, C, or D</strong>.`,
+                            content: `
+                                <div class="grid md:grid-cols-2 gap-6 bg-gray-50 p-6 rounded-lg border">
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-2">Phitsanulok Heritage Day Trip Notice</h4>
+                                        <p>All M2 students are invited to a special trip this Saturday to explore our local history.</p>
+                                        <ul class="list-disc list-inside mt-2 space-y-1">
+                                            <li><strong>Date:</strong> Saturday, 11 October 2025</li>
+                                            <li><strong>Meeting Point:</strong> School Gate</li>
+                                            <li><strong>Meeting Time:</strong> 07:45 sharp. The bus will depart at 08:00.</li>
+                                            <li><strong>Provided by School:</strong> Lunch box and bottled water.</li>
+                                            <li><strong>Students Must Bring:</strong> Student ID card, a hat, and a notebook for the photo journal task.</li>
+                                            <li><strong>Dress Code:</strong> School PE uniform with comfortable, closed shoes. No sandals.</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-2">Trip Itinerary</h4>
+                                        <table class="w-full text-sm">
+                                            <tr class="border-b"><td class="py-1 pr-2 font-semibold">07:45–08:00</td><td>Assembly and attendance check at school gate</td></tr>
+                                            <tr class="border-b"><td class="py-1 pr-2 font-semibold">08:00–08:45</td><td>Bus to Phitsanulok City</td></tr>
+                                            <tr class="border-b"><td class="py-1 pr-2 font-semibold">09:00–11:30</td><td>Sgt. Maj. Thawee Folklore Museum visit & worksheet</td></tr>
+                                            <tr class="border-b"><td class="py-1 pr-2 font-semibold">11:30–12:30</td><td>Lunch break at the riverside park</td></tr>
+                                            <tr class="border-b"><td class="py-1 pr-2 font-semibold">12:45–14:30</td><td>Visit Wat Phra Si Rattana Mahathat (Wat Yai) & sketch task</td></tr>
+                                            <tr class="border-b"><td class="py-1 pr-2 font-semibold">14:30–15:00</td><td>Group reflection and sharing session</td></tr>
+                                            <tr><td class="py-1 pr-2 font-semibold">15:00–15:45</td><td>Bus returns to school</td></tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            `,
+                            questions: [
+                                { number: 1, text: "What time must all students be at the meeting point?", options: ["08:00", "08:45", "07:45", "09:00"] },
+                                { number: 2, text: "Which of the following will the school <strong>provide</strong> for students?", options: ["Hats", "Notebooks", "Lunch", "Student IDs"] },
+                                { number: 3, text: "The main activity in the morning is to...", options: ["have lunch by the river.", "visit a famous temple.", "complete a worksheet at a museum.", "take a bus back to school."] },
+                                { number: 4, text: "What special task are students asked to do at Wat Yai?", options: ["Take photos", "Complete a sketch", "Have a sharing session", "Eat lunch"] },
+                                { number: 5, text: "According to the notice, what type of shoes are students required to wear?", options: ["Sandals", "School shoes", "Any comfortable shoes", "Closed shoes"] },
+                                { number: 6, text: "The total time scheduled for visiting the museum is...", options: ["one hour.", "two hours.", "two and a half hours.", "three hours."] },
+                                { number: 7, text: "The purpose of this trip is for students to...", options: ["practice their art skills.", "learn about local history.", "enjoy a day at the park.", "prepare for an exam."] },
+                            ]
+                        },
+                        {
+                            title: "Part 2: Multiple-Choice Cloze",
+                            instructions: "Choose the best word <strong>A, B, C, or D</strong> for each gap in the text about a school garden.",
+                            content: `
+                                <div class="bg-gray-50 p-6 rounded-lg border leading-loose">
+                                Last month, our school started a community garden project. The main goal was to teach students (8) ___ growing their own food. We chose a sunny area (9) ___ the science building. Everyone agreed that we (10) ___ work together to make it successful. First, we prepared the soil, (11) ___ was very hard work. Then, we planted different types of seeds, (12) ___ as morning glory and chili. (13) ___ week, a different class is responsible for watering the plants. (14) ___ the plants grow bigger, we feel very proud. We have learned that gardening is a fun and (15) ___ activity.
+                                </div>
+                            `,
+                            questions: [
+                                { number: 8, options: ["about", "for", "with", "to"] },
+                                { number: 9, options: ["next", "behind", "between", "opposite"] },
+                                { number: 10, options: ["can", "will", "should", "may"] },
+                                { number: 11, options: ["which", "who", "that", "what"] },
+                                { number: 12, options: ["like", "such", "same", "for"] },
+                                { number: 13, options: ["Every", "All", "Some", "Another"] },
+                                { number: 14, options: ["Until", "During", "As", "Before"] },
+                                { number: 15, options: ["reward", "rewarded", "rewardingly", "rewarding"] },
+                            ]
+                        },
+                        {
+                            title: "Part 3: Error Recognition",
+                            instructions: "In each sentence, one part <strong>A, B, C, or D</strong> is incorrect. Choose the incorrect part.",
+                            questions: [
+                                { number: 16, text: "The list of prize winners <span class='underline'>(A) are</span> posted <span class='underline'>(B) on the</span> main notice board <span class='underline'>(C) near the</span> library <span class='underline'>(D) entrance</span>.", options: ["A", "B", "C", "D"] },
+                                { number: 17, text: "My teacher advised me <span class='underline'>(A) to read</span> more books <span class='underline'>(B) because</span> it would <span class='underline'>(C) improve</span> my vocabulary <span class='underline'>(D) quick</span>.", options: ["A", "B", "C", "D"] },
+                                { number: 18, text: "All students <span class='underline'>(A) must to bring</span> their student ID cards <span class='underline'>(B) with them</span> when they <span class='underline'>(C) enter</span> the examination <span class='underline'>(D) hall</span>.", options: ["A", "B", "C", "D"] },
+                                { number: 19, text: "I was very tired <span class='underline'>(A) last night</span>, so I <span class='underline'>(B) went to</span> bed much <span class='underline'>(C) more early</span> <span class='underline'>(D) than usual</span>.", options: ["A", "B", "C", "D"] },
+                                { number: 20, text: "We have <span class='underline'>(A) an important</span> meeting <span class='underline'>(B) at</span> Monday morning <span class='underline'>(C) to discuss</span> the <span class='underline'>(D) upcoming sports day</span>.", options: ["A", "B", "C", "D"] },
+                                { number: 21, text: "After the science team <span class='underline'>(A) finished</span> their experiment, they <span class='underline'>(B) will write</span> a report <span class='underline'>(C) to explain</span> their <span class='underline'>(D) findings</span>.", options: ["A", "B", "C", "D"] },
+                            ]
+                        },
+                        {
+                           title: "Part 4: Matching",
+                           instructions: "Match the <strong>problems (22–26)</strong> with the correct <strong>advice (A–F)</strong>. There is one extra piece of advice.",
+                           content: `
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="bg-gray-50 p-4 rounded-lg border">
+                                        <h4 class="font-bold mb-2">Problems</h4>
+                                        <ul class="space-y-2">
+                                            <li><strong>22.</strong> I can't understand the teacher's lecture.</li>
+                                            <li><strong>23.</strong> I always feel sleepy in the afternoon.</li>
+                                            <li><strong>24.</strong> I am worried about the upcoming exam.</li>
+                                            <li><strong>25.</strong> I forgot to do my homework.</li>
+                                            <li><strong>26.</strong> I find it difficult to speak in English.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                                        <h4 class="font-bold mb-2">Advice</h4>
+                                        <ul class="space-y-2">
+                                            <li><strong>A.</strong> Create a study schedule and review topics daily.</li>
+                                            <li><strong>B.</strong> Drink a glass of cold water or walk around for a minute.</li>
+                                            <li><strong>C.</strong> Explain the situation to your teacher and ask for an extension.</li>
+                                            <li><strong>D.</strong> Join an English club to practice with friends.</li>
+                                            <li><strong>E.</strong> Try to get more sleep at night.</li>
+                                            <li><strong>F.</strong> Ask questions after class or record the lesson.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            `,
+                            questions: [
+                                { number: 22, text: "Problem 22:", options: ["A", "B", "C", "D", "E", "F"] },
+                                { number: 23, text: "Problem 23:", options: ["A", "B", "C", "D", "E", "F"] },
+                                { number: 24, text: "Problem 24:", options: ["A", "B", "C", "D", "E", "F"] },
+                                { number: 25, text: "Problem 25:", options: ["A", "B", "C", "D", "E", "F"] },
+                                { number: 26, text: "Problem 26:", options: ["A", "B", "C", "D", "E", "F"] },
+                            ]
+                        },
+                        {
+                            title: "Part 5: Open Cloze",
+                            instructions: "Write <strong>ONE word</strong> that best fits each gap.",
+                            questions: [
+                                {
+                                    number: 27,
+                                    type: "cloze",
+                                    text: `Using a digital library is very convenient. First, you need to log (27) ___ with your student ID. You can then search for books (28) ___ title or author. Once you find a book you like, you can borrow it (29) ___ just one click. The book will be available on your account (30) ___ 14 days. You don't have to worry (31) ___ returning it on time, because it is returned automatically. (32) ___ you read, you can make notes or highlight important parts. It is (33) ___ great way to access thousands of books without (34) ___ to carry them. Almost every student who uses it agrees it is very useful (35) ___ their studies.`
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    title: "Section B — Verbal Reasoning",
+                    parts: [
+                        {
+                            title: "Part 6: Synonyms",
+                            instructions: "Choose the word <strong>A, B, C, or D</strong> that is most similar in meaning to the word in capitals.",
+                            questions: [
+                                { number: 36, text: "ESSENTIAL", options: ["extra", "helpful", "necessary", "simple"] },
+                                { number: 37, text: "CREATE", options: ["find", "make", "see", "change"] },
+                                { number: 38, text: "BENEFIT", options: ["problem", "cost", "question", "advantage"] },
+                                { number: 39, text: "ACCURATE", options: ["correct", "quick", "easy", "ancient"] },
+                                { number: 40, text: "BRIEF", options: ["long", "difficult", "important", "short"] },
+                            ]
+                        },
+                        {
+                            title: "Part 7: Analogies",
+                            instructions: "Choose the pair of words <strong>A, B, C, or D</strong> that has the same relationship as the first pair.",
+                            questions: [
+                                { number: 41, text: "PENCIL : WRITE", options: ["car : drive", "knife : cut", "book : read", "phone : talk"] },
+                                { number: 42, text: "KEYBOARD : COMPUTER", options: ["branch : tree", "engine : car", "screen : movie", "handle : door"] },
+                                { number: 43, text: "EMPTY : FULL", options: ["fast : slow", "big : large", "happy : glad", "quiet : silent"] },
+                                { number: 44, text: "SCIENTIST : LABORATORY", options: ["artist : museum", "teacher : classroom", "actor : audience", "doctor : medicine"] },
+                                { number: 45, text: "FURNITURE : TABLE", options: ["fruit : apple", "vegetable : carrot", "vehicle : car", "food : pizza"] },
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        const correctAnswers = {
+            1: "C", 2: "C", 3: "C", 4: "B", 5: "D", 6: "C", 7: "B",
+            8: "A", 9: "B", 10: "C", 11: "A", 12: "B", 13: "A", 14: "C", 15: "D",
+            16: "A", 17: "D", 18: "A", 19: "C", 20: "B", 21: "B",
+            22: "F", 23: "B", 24: "A", 25: "C", 26: "D",
+            27: "in", 28: "by", 29: "with", 30: "for", 31: "about", 32: "As", 33: "a", 34: "having", 35: "for",
+            36: "C", 37: "B", 38: "D", 39: "A", 40: "D",
+            41: "B", 42: "D", 43: "A", 44: "B", 45: "A"
+        };
+        
+        const userAnswers = {};
+        let timerInterval;
+        let timeLeft = 45 * 60;
+        
+        const startBtn = document.getElementById('startBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const examContainer = document.getElementById('examContainer');
+        const reportScreen = document.getElementById('reportScreen');
+        const timerDisplay = document.getElementById('timer');
+        const examContent = document.getElementById('exam-content');
+
+        function renderExam() {
+            let contentHtml = '';
+            examData.sections.forEach(section => {
+                contentHtml += `<div class="mb-8 p-6 bg-white rounded-xl shadow-lg border border-gray-200">
+                                <h2 class="text-3xl font-bold text-gray-800 border-b-2 border-gray-200 pb-3 mb-6">${section.title}</h2>`;
+                section.parts.forEach(part => {
+                    contentHtml += `<div class="mb-6">
+                                    <h3 class="text-2xl font-semibold text-blue-700 mb-2">${part.title}</h3>
+                                    <p class="text-gray-600 mb-4">${part.instructions}</p>`;
+                    if (part.content) {
+                        contentHtml += `<div class="my-4">${part.content}</div>`;
+                    }
+                    part.questions.forEach(q => {
+                        if (q.type === 'cloze') {
+                             contentHtml += `<div class="bg-gray-50 p-6 rounded-lg border leading-loose text-lg" id="cloze-container">`;
+                             let clozeText = q.text;
+                             for (let i = 27; i <= 35; i++) {
+                                 clozeText = clozeText.replace(`(${i}) ___`, `(${i}) <input type="text" id="q${i}" class="w-24 mx-1 border-b-2 border-gray-400 focus:border-blue-500 outline-none text-center bg-transparent">`);
+                             }
+                             contentHtml += clozeText + `</div>`;
+                        } else {
+                            const optionsHtml = q.options.map((opt, index) => {
+                                const optionLetter = String.fromCharCode(65 + index);
+                                return `
+                                    <div class="flex-1">
+                                        <input type="radio" name="q${q.number}" id="q${q.number}_${optionLetter}" value="${optionLetter}" class="hidden">
+                                        <label for="q${q.number}_${optionLetter}" class="option-label block rounded-lg p-3 text-center cursor-pointer">
+                                            <span class="font-bold">${optionLetter}</span>
+                                            ${part.title.includes("Error") || part.title.includes("Matching") ? '' : `. ${opt}`}
+                                        </label>
+                                    </div>`;
+                            }).join('');
+
+                             contentHtml += `
+                                <div class="question-card bg-white rounded-lg p-4 my-4 border">
+                                    <p class="font-semibold text-lg mb-3 text-gray-800">${q.number}. ${q.text || ''}</p>
+                                    <div class="flex flex-wrap gap-3">${optionsHtml}</div>
+                                </div>`;
+                        }
+                    });
+                    contentHtml += `</div>`;
+                });
+                contentHtml += `</div>`;
+            });
+            examContent.innerHTML = contentHtml;
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 300 && !timerDisplay.classList.contains('text-red-500')) {
+                    timerDisplay.classList.remove('text-blue-600');
+                    timerDisplay.classList.add('text-red-500', 'animate-pulse');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function startExam() {
+            welcomeScreen.classList.add('hidden');
+            examContainer.classList.remove('hidden');
+            startTimer();
+        }
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            examContainer.style.display = 'none';
+            
+            // Collect answers
+            document.querySelectorAll('input[type="radio"]:checked').forEach(input => {
+                const qNum = input.name.replace('q', '');
+                userAnswers[qNum] = input.value;
+            });
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                const qNum = input.id.replace('q', '');
+                userAnswers[qNum] = input.value.trim().toLowerCase();
+            });
+
+            generateReport();
+            reportScreen.classList.remove('hidden');
+        }
+        
+        const partMappings = {
+            'Part 1': { name: 'Reading: Itinerary & Notice', range: [1, 7] },
+            'Part 2': { name: 'Grammar: Multiple-Choice Cloze', range: [8, 15] },
+            'Part 3': { name: 'Grammar: Error Recognition', range: [16, 21] },
+            'Part 4': { name: 'Reading: Matching', range: [22, 26] },
+            'Part 5': { name: 'Grammar: Open Cloze', range: [27, 35] },
+            'Part 6': { name: 'Vocabulary: Synonyms', range: [36, 40] },
+            'Part 7': { name: 'Verbal Reasoning: Analogies', range: [41, 45] },
+        };
+        
+        function getPerformance(correct, total) {
+             const score = total > 0 ? (correct / total) * 100 : 0;
+             if (score >= 80) return { category: 'strength' };
+             if (score >= 50) return { category: 'improvement' };
+             return { category: 'weakness' };
+        }
+
+        function generateReport() {
+            const scores = {};
+            Object.values(partMappings).forEach(part => {
+                scores[part.name] = { correct: 0, total: 0 };
+            });
+
+            for (let i = 1; i <= 45; i++) {
+                const userAns = userAnswers[i] || null;
+                const correctAns = correctAnswers[i];
+                const isCorrect = userAns && correctAns && userAns.toString().toLowerCase() === correctAns.toString().toLowerCase();
+
+                for (const part of Object.values(partMappings)) {
+                    if (i >= part.range[0] && i <= part.range[1]) {
+                        part.total++;
+                        if (isCorrect) part.correct++;
+                        scores[part.name].total++;
+                        if (isCorrect) scores[part.name].correct++;
+                        break;
+                    }
+                }
+            }
+            
+            let totalCorrect = 0;
+            let totalQuestions = 0;
+            Object.values(scores).forEach(s => {
+                totalCorrect += s.correct;
+                totalQuestions += s.total;
+            });
+
+            const overallScore = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+            
+            const strengths = [], weaknesses = [], improvements = [];
+            Object.entries(scores).forEach(([name, score]) => {
+                const perf = getPerformance(score.correct, score.total);
+                if (perf.category === 'strength') strengths.push(name);
+                else if (perf.category === 'weakness') weaknesses.push(name);
+                else improvements.push(name);
+            });
+            
+            reportScreen.innerHTML = `
+                <h2 class="text-4xl font-bold text-gray-800 mb-6 text-center">Performance Report</h2>
+                <div class="text-center mb-8">
+                    <p class="text-2xl text-gray-600">Overall Score</p>
+                    <div class="text-7xl font-bold text-blue-600 my-2">${overallScore}%</div>
+                    <p class="text-lg text-gray-700">${totalCorrect} out of ${totalQuestions} correct</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-center mb-10">
+                    ${Object.entries(scores).map(([name, score]) => createScoreCard(name, score.correct, score.total)).join('')}
+                </div>
+                 <div class="grid md:grid-cols-2 gap-8 mb-10">
+                    <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                        <h3 class="text-2xl font-bold mb-4 text-green-700">Strengths</h3>
+                        <ul class="list-disc list-inside space-y-2 text-green-800">
+                            ${strengths.length > 0 ? strengths.map(s => `<li>${s}</li>`).join('') : '<li>Great effort! Consistent practice across all areas will build a strong foundation.</li>'}
+                        </ul>
+                    </div>
+                    <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                        <h3 class="text-2xl font-bold mb-4 text-red-700">Areas to Focus On</h3>
+                        <ul class="list-disc list-inside space-y-2 text-red-800">
+                             ${[...weaknesses, ...improvements].length > 0 ? [...weaknesses, ...improvements].map(w => `<li>${w}</li>`).join('') : '<li>Excellent work! Continue to review all topics to maintain your skills.</li>'}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-3xl font-bold mb-6 text-gray-800 text-center">Your Personalized 3-Month Study Plan</h3>
+                    ${generateStudyPlan(weaknesses, improvements)}
+                </div>
+            `;
+        }
+
+        function createScoreCard(title, correct, total) {
+            const score = total > 0 ? Math.round((correct / total) * 100) : 0;
+            let colorClass = 'bg-red-500';
+            if (score >= 80) colorClass = 'bg-green-500';
+            else if (score >= 50) colorClass = 'bg-yellow-500';
+
+            return `
+                <div class="bg-white rounded-xl p-4 shadow-md border">
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2 truncate" title="${title}">${title}</h4>
+                    <p class="text-3xl font-bold text-gray-800">${score}%</p>
+                    <p class="text-gray-500 text-sm mb-3">${correct} / ${total}</p>
+                    <div class="bg-gray-200 w-full rounded-full h-2.5">
+                        <div class="progress-bar-fill ${colorClass} h-2.5 rounded-full" style="width: ${score}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function generateStudyPlan(weaknesses, improvements) {
+            const focusAreas = [...weaknesses, ...improvements];
+            let plan = '';
+            
+            plan += `
+                <div class="mb-6 p-6 bg-blue-50 rounded-lg border border-blue-200">
+                    <h4 class="text-xl font-bold mb-3 text-blue-800">Month 1: Building Foundations & Habits</h4>
+                    <p class="mb-4 text-gray-700">Focus on the core concepts of your weakest areas and build consistent daily habits.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li><strong>Daily Habit:</strong> Learn 5 new vocabulary words and review 1 grammar rule every day.</li>
+                        ${(focusAreas.some(area => area.includes("Reading"))) ? '<li><strong>Reading Practice:</strong> Read one short English article or story (5-10 mins) daily. Summarize the main idea in one sentence.</li>' : ''}
+                        ${(focusAreas.some(area => area.includes("Grammar"))) ? '<li><strong>Grammar Focus:</strong> Review verb tenses, prepositions, and subject-verb agreement this month. Do short online quizzes.</li>' : ''}
+                        <li><strong>Weekly Goal:</strong> Complete one timed practice section focusing on your main area for improvement.</li>
+                    </ul>
+                </div>
+            `;
+
+            plan += `
+                <div class="mb-6 p-6 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <h4 class="text-xl font-bold mb-3 text-yellow-800">Month 2: Strategy & Application</h4>
+                    <p class="mb-4 text-gray-700">Move from understanding concepts to applying specific strategies to answer questions accurately and quickly.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li><strong>Active Learning:</strong> Create a "mistake log" to write down why you got a question wrong and the correct rule or strategy.</li>
+                         ${(focusAreas.some(area => area.includes("Analogies") || area.includes("Synonyms"))) ? '<li><strong>Verbal Reasoning Focus:</strong> For analogies, practice making a "bridge sentence" that connects the words. For synonyms, use the process of elimination.</li>' : ''}
+                         ${(focusAreas.some(area => area.includes("Cloze") || area.includes("Error"))) ? '<li><strong>Use of English Focus:</strong> Pay close attention to the words around the gap. These context clues often hint at the correct tense or preposition.</li>' : ''}
+                        <li><strong>Weekly Goal:</strong> Complete two different timed practice sections each week. Aim to improve your score from the previous week.</li>
+                    </ul>
+                </div>
+            `;
+            
+            plan += `
+                <div class="p-6 bg-green-50 rounded-lg border border-green-200">
+                    <h4 class="text-xl font-bold mb-3 text-green-800">Month 3: Simulation & Refinement</h4>
+                    <p class="mb-4 text-gray-700">Build stamina and confidence by simulating the full test experience. Focus on timing and reviewing all concepts.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li><strong>Full Tests:</strong> Take one full, 45-minute practice test every weekend under exam conditions (quiet room, no interruptions).</li>
+                        <li><strong>Targeted Review:</strong> Spend weekdays reviewing your mistake log and re-doing questions you found difficult.</li>
+                        <li><strong>Pacing Strategy:</strong> Practice identifying difficult questions. Make your best guess and move on quickly to ensure you finish the section.</li>
+                        <li><strong>Final Week:</strong> Focus on light review of vocabulary and key grammar rules. Do not cram. Get plenty of sleep before the actual test.</li>
+                    </ul>
+                </div>
+            `;
+            return plan;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderExam();
+            startBtn.addEventListener('click', startExam);
+            submitBtn.addEventListener('click', submitExam);
+        });
+    </script>
+
+</body>
+</html>
